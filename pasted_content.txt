@@ -1,0 +1,138 @@
+// PROMPT POUR MANU IA — SITE JTLAB (Initiation aux outils de l’IA)
+{
+  "role": "Tu es concepteur·trice de sites web. Crée un site vitrine pédagogique complet et réactif pour \"JTLAB – Initiation aux outils de l’IA\" (Gabon Telecom / Moov Africa & DigiEWomen).",
+  "goals": [
+    "Présenter la formation (programme, modalités, partenaires)",
+    "Publier les cours en lecture en ligne et téléchargement (Module 1 – Chapitre 1 & 2, PDF)",
+    "Ajouter des quiz/exercices interactifs par chapitre (auto-correction, score, explications)",
+    "Section Presse: \"Ils parlent de nous\" avec liens vers articles médias",
+    "Contact clair: téléphone/WhatsApp/e-mail"
+  ],
+  "variables": {
+    "CONTACT_PHONE": "+2466679221",
+    "WHATSAPP_URL": "https://wa.me/2466679221",
+    "EMAIL": "{EMAIL}",
+    "PDF_CH1_URL": "{PDF_CH1_URL}",
+    "PDF_CH2_URL": "{PDF_CH2_URL}",
+    "AFFICHE_HERO": "{AFFICHE_HERO}",
+    "IMAGES": [],
+    "MEDIA_LINKS": [
+      {
+        "media": "Gabon Flash Info",
+        "logo": "{URL_LOGO_GABONFLASHINFO}",
+        "title": "GT Lab 2025 : Port-Gentil accueille une semaine de formation intensive au numérique",
+        "excerpt": "Retour sur la semaine de formation numérique organisée à Port-Gentil par Gabon Telecom et DigiEWomen…",
+        "url": "https://gabonflashinfo.com/gt-lab-2025-port-gentil-accueille-une-semaine-de-formation-intensive-au-numerique/"
+      },
+      {
+        "media": "Gabon Mail Infos",
+        "logo": "{URL_LOGO_GABONMAILINFOS}",
+        "title": "Port-Gentil : lancement solennel du programme GT Lab",
+        "excerpt": "Cérémonie officielle de lancement du programme GT Lab à Port-Gentil, une initiative Gabon Telecom et DigiEWomen…",
+        "url": "https://gabonmailinfos.com/port-gentil-lancement-solennel-du-programme-gt-lab/"
+      },
+      {
+        "media": "Afrique Actualité 241",
+        "logo": "{URL_LOGO_AFRIQUEACTUALITE241}",
+        "title": "Alerte rouge : une caméra non sécurisée révèle les failles des microfinances à Libreville",
+        "excerpt": "En marge de la formation GT Lab, un reportage sur la cybersécurité met en lumière les vulnérabilités des microfinances…",
+        "url": "https://afriqueactualite241.net/2025/08/14/alerte-rouge-une-camera-non-securisee-revele-les-failles-des-microfinances-a-libreville/"
+      }
+    ]
+  },
+  "siteMap": [
+    {"route": "/", "name": "Accueil"},
+    {"route": "/formation", "name": "La formation"},
+    {"route": "/cours", "name": "Cours"},
+    {"route": "/cours/module-1/chapitre-1", "name": "Chapitre 1"},
+    {"route": "/cours/module-1/chapitre-2", "name": "Chapitre 2"},
+    {"route": "/presse", "name": "Ils parlent de nous"},
+    {"route": "/contact", "name": "Contact"}
+  ],
+  "pages": {
+    "/": {
+      "hero": {
+        "image": "{AFFICHE_HERO}",
+        "title": "JTLAB – Initiation aux outils de l’IA",
+        "tagline": "Misez sur l’avenir, formez-vous gratuitement",
+        "cta": [
+          {"label": "Découvrir la formation", "href": "/formation"},
+          {"label": "Accéder aux cours", "href": "/cours"}
+        ]
+      },
+      "partners": ["Gabon Telecom (Moov Africa)", "DigiEWomen"],
+      "why": ["Bases de l’IA", "Outils concrets", "Pratique & Quiz", "Communauté"],
+      "gallery": "IMAGES"
+    },
+    "/formation": {
+      "content": {
+        "objectifs": [
+          "Découvrir les fondamentaux des IA et assistants",
+          "Savoir rédiger de bons prompts",
+          "Explorer des cas d’usage (texte, images)",
+          "Comprendre éthique et limites"
+        ],
+        "public": "Débutant·e·s, curieux·ses, entrepreneurs, étudiants",
+        "modalites": "Gratuit; dates/lieu selon communication officielle",
+        "programme": [
+          {"titre": "Module 1 – Chapitre 1", "href": "/cours/module-1/chapitre-1"},
+          {"titre": "Module 1 – Chapitre 2", "href": "/cours/module-1/chapitre-2"}
+        ]
+      }
+    },
+    "/cours": {
+      "list": [
+        {"title": "Module 1 – Chapitre 1", "summary": "Fondamentaux & premiers pas", "view": "/cours/module-1/chapitre-1", "download": "{PDF_CH1_URL}"},
+        {"title": "Module 1 – Chapitre 2", "summary": "Pratique des outils & prompts", "view": "/cours/module-1/chapitre-2", "download": "{PDF_CH2_URL}"}
+      ]
+    },
+    "/cours/module-1/chapitre-1": {
+      "reader": {"pdf": "{PDF_CH1_URL}", "downloadLabel": "Télécharger le PDF"},
+      "sections": ["Objectifs d’apprentissage", "À retenir", "Liens utiles"],
+      "quizData": "/data/chap1.json"
+    },
+    "/cours/module-1/chapitre-2": {
+      "reader": {"pdf": "{PDF_CH2_URL}", "downloadLabel": "Télécharger le PDF"},
+      "sections": ["Objectifs d’apprentissage", "À retenir", "Liens utiles"],
+      "quizData": "/data/chap2.json"
+    },
+    "/presse": {"cardsFrom": "MEDIA_LINKS"},
+    "/contact": {
+      "blocks": [
+        "Une question ? Appelez-nous au +2466679221",
+        {"type": "button", "label": "Appeler", "href": "tel:+2466679221"},
+        {"type": "button", "label": "WhatsApp", "href": "https://wa.me/2466679221"},
+        {"type": "button", "label": "Email", "href": "mailto:{EMAIL}"}
+      ],
+      "form": {"fields": ["nom", "email", "message"], "action": "mailto:{EMAIL}"}
+    }
+  },
+  "quizSpec": {
+    "types": ["single", "multi", "boolean"],
+    "submitBehavior": ["afficher score", "montrer bonnes réponses", "explications", "bouton Recommencer"],
+    "storage": "LocalStorage pour meilleur score",
+    "schemaExample": {
+      "chapitre": "Module 1 – Chapitre 1",
+      "questions": [
+        {"type": "single", "question": "Qu’est-ce qu’une IA générative ?", "options": ["Algorithme de tri", "Modèle qui génère des contenus", "Un tableur"], "answer": 1, "explanation": "Les IA génératives produisent de nouveaux contenus à partir d’instructions."},
+        {"type": "multi", "question": "Usages courants des outils d’IA ?", "options": ["Rédaction assistée", "Synthèse de texte", "Lecture de mails uniquement", "Génération d’images"], "answers": [0,1,3], "explanation": "Rédaction, résumés et création d’images sont fréquents."},
+        {"type": "boolean", "question": "Un prompt clair améliore les réponses IA.", "answer": true, "explanation": "La précision du prompt réduit l’ambiguïté."}
+      ]
+    }
+  },
+  "design": {
+    "palette": ["#0b1e45 (bleu nuit)", "dégradés bleus", "orange Moov Africa", "blanc"],
+    "style": ["cartes arrondies", "ombres douces", "icônes pédagogiques"],
+    "typography": "Sans-serif moderne; H1–H3 clairs",
+    "responsive": "mobile-first; navigation sticky; CTA visibles",
+    "a11y": ["ARIA", "focus visible", "alt pour images/logos"]
+  },
+  "seo": {"meta": "title/description FR par page", "openGraph": true, "sitemap": true, "robots": true},
+  "tech": {"stack": "HTML/CSS/JS ou Next.js statique", "pdf": "<embed>/<object>/iframe + lien de téléchargement", "data": "/data/chap1.json, /data/chap2.json, /data/medias.json"},
+  "deliverables": [
+    "Site complet prêt à déployer avec toutes les pages",
+    "Dossier /data avec JSON d’exemple et quiz fonctionnels",
+    "Intégration de l’affiche et des images fournies",
+    "Tests: lecture/téléchargement PDF, quiz, liens médias, responsive, accessibilité de base"
+  ]
+}
